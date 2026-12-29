@@ -96,6 +96,24 @@ More detail: [Windows desktop](#windows-desktop-xoprotector) · [CONTRIBUTING.md
 | Packer / Desktop | Windows / CI (JVM + .NET) | Protect an APK before release |
 | Native shell | Android device (inside protected APK) | Decrypt / restore / interpret / RASP |
 
+## Development
+
+Build the packer jar from source (repository root):
+
+| Prerequisite | Version / notes |
+|--------------|-----------------|
+| JDK 17+ | Packer jar / Gradle (`JAVA_HOME`) |
+| Android SDK | Platform 35 (`compileSdk = 35`); set `sdk.dir` in `local.properties` or `ANDROID_HOME` / `ANDROID_SDK_ROOT` |
+| Android NDK | `28.2.13676358` (used by `:native` / `:demo` Gradle builds) |
+| CMake | `3.22.1` (native build) |
+
+```bat
+gradlew.bat :packer:jar
+gradlew.bat :packer:test
+```
+
+The jar is written to `packer\build\libs\protector-packer-*.jar`. On macOS/Linux, use `./gradlew :packer:jar` and `./gradlew :packer:test`.
+
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE). Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md) (`xopJack@163.com`).
